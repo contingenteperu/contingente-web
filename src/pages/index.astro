@@ -1,0 +1,208 @@
+---
+import "../styles/global.css";
+import { colectivo, ejes2026, equipo } from "../data/contingente.js";
+import VisorMapa from "../components/VisorMapa.jsx";
+---
+
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{colectivo.nombre} | Geografía Crítica y Cartografía desde Abajo</title>
+  </head>
+
+  <body class="bg-stone-50 text-stone-950 font-sans antialiased">
+    <!-- Barra de navegación -->
+    <nav class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur border-b-4 border-black">
+      <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <a href="#" class="text-2xl font-black tracking-tighter uppercase flex items-center gap-2">
+          <span class="w-4 h-4 bg-lime-300 border-2 border-black inline-block"></span>
+          {colectivo.nombre}
+        </a>
+        <div class="flex flex-wrap gap-6 text-sm font-bold uppercase">
+          <a href="#nosotros" class="hover:underline">Quiénes Somos</a>
+          <a href="#equipo" class="hover:underline">Equipo</a>
+		  <a href="#ejes" class="hover:underline">Ejes 2026</a>
+          <a href="#cartografia" class="hover:underline">Cartografía Viva</a>
+          <a href="#contacto" class="bg-black text-white px-3 py-1 hover:bg-lime-300 hover:text-black border-2 border-black transition-colors">
+            Contacto
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero / Manifiesto estilo Punt 6 -->
+    <header class="max-w-6xl mx-auto px-6 pt-16 pb-20 border-b-4 border-black">
+      <div class="inline-block bg-lime-300 border-2 border-black px-3 py-1 text-xs font-black uppercase tracking-wider mb-6">
+        Colectivo de Geografía Crítica · Perú
+      </div>
+      <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tight leading-[0.95] max-w-4xl">
+        Transformación social desde la agencia de los territorios.
+      </h1>
+      <p class="mt-8 text-xl md:text-2xl text-stone-800 max-w-3xl leading-relaxed">
+        {colectivo.manifiesto}
+      </p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a
+          href="#cartografia"
+          class="bg-black text-white font-bold uppercase px-6 py-4 border-2 border-black shadow-[5px_5px_0px_0px_#bef264] hover:translate-x-0.5 hover:translate-y-0.5 transition-transform"
+        >
+          Explorar Cartografía Viva
+        </a>
+        <a
+          href="#ejes"
+          class="bg-white text-black font-bold uppercase px-6 py-4 border-2 border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] hover:bg-amber-200 transition-colors"
+        >
+          Ver Ejes y Talleres 2026
+        </a>
+      </div>
+    </header>
+
+    <!-- Quiénes Somos, Misión, Visión y Principios -->
+    <section id="nosotros" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
+      <div class="grid md:grid-cols-2 gap-8 mb-14">
+        <div class="bg-white border-4 border-black p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <span class="text-xs font-black uppercase bg-amber-300 border border-black px-2 py-0.5">
+            Nuestra Misión
+          </span>
+          <h2 class="text-3xl font-black uppercase mt-4 mb-4">Acompañar y defender</h2>
+          <p class="text-stone-800 leading-relaxed text-lg">{colectivo.mision}</p>
+        </div>
+
+        <div class="bg-stone-900 text-white border-4 border-black p-8 shadow-[6px_6px_0px_0px_#bef264]">
+          <span class="text-xs font-black uppercase bg-lime-300 text-black px-2 py-0.5">
+            Nuestra Visión
+          </span>
+          <h2 class="text-3xl font-black uppercase mt-4 mb-4">Geografía desde las bases</h2>
+          <p class="text-stone-200 leading-relaxed text-lg">{colectivo.vision}</p>
+        </div>
+      </div>
+
+      <h3 class="text-2xl font-black uppercase mb-6">¿Qué caracteriza a Contingente?</h3>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {colectivo.principios.map((item) => (
+          <div class="bg-white border-2 border-black p-5">
+            <h4 class="font-black text-base uppercase mb-2">{item.titulo}</h4>
+            <p class="text-sm text-stone-700 leading-relaxed">{item.detalle}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+	<!-- Sección Equipo estilo Punt 6 -->
+	<section id="equipo" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
+	<div class="mb-12 flex flex-wrap items-end justify-between gap-4">
+		<div>
+		<span class="text-xs font-black uppercase tracking-widest text-stone-600">
+			Horizontalidad y Ayuda Mutua
+		</span>
+		<h2 class="text-4xl md:text-5xl font-black uppercase mt-1">El Equipo</h2>
+		</div>
+		<p class="text-sm text-stone-700 max-w-md">
+		Colectivo interdisciplinario con un pie en la academia y otro en la militancia territorial.
+		</p>
+	</div>
+
+	<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+		{equipo.map((persona) => (
+		<article class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
+			<div>
+			{/* Avatar con iniciales hasta que carguen las fotos reales */}
+			<div class="w-16 h-16 bg-lime-300 border-2 border-black flex items-center justify-center text-2xl font-black uppercase mb-4">
+				{persona.nombre.slice(0, 2)}
+			</div>
+			<span class="inline-block bg-black text-white text-[11px] font-bold uppercase px-2 py-0.5 mb-2">
+				{persona.rol}
+			</span>
+			<h3 class="text-2xl font-black uppercase">{persona.nombre}</h3>
+			<p class="text-xs font-bold text-stone-600 mt-1 mb-3">{persona.especialidad}</p>
+			<p class="text-sm text-stone-800 leading-relaxed">{persona.bio}</p>
+			</div>
+
+			{persona.enlace && (
+			<div class="mt-5 pt-3 border-t-2 border-stone-200">
+				<a
+				href={persona.enlace}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="text-xs font-black uppercase underline hover:bg-lime-300 px-1"
+				>
+				Portafolio / Perfil →
+				</a>
+			</div>
+			)}
+		</article>
+		))}
+	</div>
+	</section>
+
+    <!-- Ejes de Trabajo 2026 -->
+    <section id="ejes" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
+      <div class="mb-12">
+        <span class="text-xs font-black uppercase tracking-widest text-stone-600">
+          Planificación Colectiva
+        </span>
+        <h2 class="text-4xl md:text-5xl font-black uppercase mt-1">Ejes de Trabajo 2026</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        {ejes2026.map((eje) => (
+          <article class={`border-4 border-black p-7 flex flex-col justify-between shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] ${eje.color}`}>
+            <div>
+              <div class="flex items-center justify-between border-b-2 border-black pb-3 mb-4">
+                <span class="text-3xl font-black">{eje.numero}</span>
+                <span class="text-xs font-bold uppercase bg-white border border-black px-2 py-0.5">
+                  {eje.principio}
+                </span>
+              </div>
+              <h3 class="text-2xl font-black uppercase mb-3">{eje.titulo}</h3>
+              <p class="text-sm font-medium text-stone-900 mb-5">{eje.descripcion}</p>
+              <ul class="space-y-2 text-sm text-stone-950 list-disc pl-4">
+                {eje.acciones.map((accion) => (
+                  <li>{accion}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Visor Interactivo tipo iMappin -->
+    <section id="cartografia" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-black uppercase tracking-widest text-stone-600">
+            Geotecnología Aplicada · Open Source
+          </span>
+          <h2 class="text-4xl md:text-5xl font-black uppercase mt-1">Cartografía Viva</h2>
+        </div>
+        <p class="text-sm text-stone-700 max-w-md">
+          Explora nuestros procesos de mapeo comunitario y análisis territorial. Listo para conectar capas GeoJSON propias.
+        </p>
+      </div>
+
+      <VisorMapa client:only="react" />
+    </section>
+
+    <!-- Footer / Contacto -->
+    <footer id="contacto" class="bg-black text-white">
+      <div class="max-w-6xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black uppercase text-lime-300">
+            Articulemos territorios
+          </h2>
+          <p class="mt-4 text-stone-300 max-w-md">
+            ¿Buscas acompañamiento cartográfico para tu organización, inscribirte a nuestros talleres de SIG crítico o sumar redes? Escríbenos.
+          </p>
+        </div>
+        <div class="bg-stone-900 border-2 border-stone-700 p-6 space-y-3 text-sm">
+          <p><strong class="text-lime-300">Colectivo:</strong> Contingente – Geografía Crítica (Perú)</p>
+          <p><strong class="text-lime-300">Correo:</strong> contacto@contingente.pe <span class="text-stone-400">(actualizar con correo oficial)</span></p>
+          <p><strong class="text-lime-300">Infraestructura:</strong> Código abierto en GitHub Pages · Datos en WGS84 (EPSG:4326)</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
