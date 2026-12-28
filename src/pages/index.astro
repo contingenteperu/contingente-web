@@ -15,18 +15,27 @@ import VisorMapa from "../components/VisorMapa.jsx";
     <!-- Barra de navegación -->
     <nav class="sticky top-0 z-50 bg-stone-50/95 backdrop-blur border-b-4 border-black">
       <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
-        <a href="#" class="text-2xl font-black tracking-tighter uppercase flex items-center gap-2">
-          <span class="w-4 h-4 bg-lime-300 border-2 border-black inline-block"></span>
-          {colectivo.nombre}
+        <a href="#" class="flex items-center gap-3">
+          <img
+            src="/contingente-web/img/logo.png"
+            alt="Logo Contingente Perú"
+            class="h-11 w-11 object-contain border-2 border-black bg-white"
+          />
+          <div class="leading-tight">
+            <span class="block text-sm md:text-base font-black uppercase tracking-tight">
+              Colectivo de Geografía Crítica Contingente Perú
+            </span>
+            <span class="block text-[11px] font-bold text-stone-600 uppercase">
+              Grupo de Investigación y Acción Territorial
+            </span>
+          </div>
         </a>
-        <div class="flex flex-wrap gap-6 text-sm font-bold uppercase">
-          <a href="#nosotros" class="hover:underline">Quiénes Somos</a>
+        <div class="flex flex-wrap gap-5 text-xs md:text-sm font-black uppercase">
+          <a href="#nosotros" class="hover:underline">Nosotros</a>
           <a href="#equipo" class="hover:underline">Equipo</a>
-		  <a href="#ejes" class="hover:underline">Ejes 2026</a>
-          <a href="#cartografia" class="hover:underline">Cartografía Viva</a>
-          <a href="#contacto" class="bg-black text-white px-3 py-1 hover:bg-lime-300 hover:text-black border-2 border-black transition-colors">
-            Contacto
-          </a>
+          <a href="#ejes" class="hover:underline">Ejes 2026</a>
+          <a href="#cartografia" class="hover:underline">Cartografía</a>
+          <a href="#contacto" class="hover:underline">Contacto</a>
         </div>
       </div>
     </nav>
@@ -69,12 +78,12 @@ import VisorMapa from "../components/VisorMapa.jsx";
           <p class="text-stone-800 leading-relaxed text-lg">{colectivo.mision}</p>
         </div>
 
-        <div class="bg-stone-900 text-white border-4 border-black p-8 shadow-[6px_6px_0px_0px_#bef264]">
-          <span class="text-xs font-black uppercase bg-lime-300 text-black px-2 py-0.5">
+        <div class="bg-white border-4 border-black p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+          <span class="text-xs font-black uppercase bg-lime-300 border border-black px-2 py-0.5">
             Nuestra Visión
           </span>
-          <h2 class="text-3xl font-black uppercase mt-4 mb-4">Geografía desde las bases</h2>
-          <p class="text-stone-200 leading-relaxed text-lg">{colectivo.vision}</p>
+          <h2 class="text-3xl font-black uppercase mt-4 mb-4">Justicia territorial</h2>
+          <p class="text-stone-800 leading-relaxed text-lg">{colectivo.vision}</p>
         </div>
       </div>
 
@@ -89,52 +98,52 @@ import VisorMapa from "../components/VisorMapa.jsx";
       </div>
     </section>
 
-	<!-- Sección Equipo estilo Punt 6 -->
-	<section id="equipo" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
-	<div class="mb-12 flex flex-wrap items-end justify-between gap-4">
-		<div>
-		<span class="text-xs font-black uppercase tracking-widest text-stone-600">
-			Horizontalidad y Ayuda Mutua
-		</span>
-		<h2 class="text-4xl md:text-5xl font-black uppercase mt-1">El Equipo</h2>
-		</div>
-		<p class="text-sm text-stone-700 max-w-md">
-		Colectivo interdisciplinario con un pie en la academia y otro en la militancia territorial.
-		</p>
-	</div>
+    <!-- Sección Equipo estilo Punt 6 -->
+    <section id="equipo" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
+      <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-black uppercase tracking-widest text-stone-600">
+            Horizontalidad y Ayuda Mutua
+          </span>
+          <h2 class="text-4xl md:text-5xl font-black uppercase mt-1">El Equipo</h2>
+        </div>
+        <p class="text-sm text-stone-700 max-w-md">
+          Colectivo interdisciplinario con un pie en la academia y otro en la militancia territorial.
+        </p>
+      </div>
 
-	<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-		{equipo.map((persona) => (
-		<article class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
-			<div>
-			{/* Avatar con iniciales hasta que carguen las fotos reales */}
-			<div class="w-16 h-16 bg-lime-300 border-2 border-black flex items-center justify-center text-2xl font-black uppercase mb-4">
-				{persona.nombre.slice(0, 2)}
-			</div>
-			<span class="inline-block bg-black text-white text-[11px] font-bold uppercase px-2 py-0.5 mb-2">
-				{persona.rol}
-			</span>
-			<h3 class="text-2xl font-black uppercase">{persona.nombre}</h3>
-			<p class="text-xs font-bold text-stone-600 mt-1 mb-3">{persona.especialidad}</p>
-			<p class="text-sm text-stone-800 leading-relaxed">{persona.bio}</p>
-			</div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {equipo.map((persona) => (
+          <article class="bg-white border-4 border-black p-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between">
+            <div>
+              {/* Avatar con iniciales hasta que carguen las fotos reales */}
+              <div class="w-16 h-16 bg-lime-300 border-2 border-black flex items-center justify-center text-2xl font-black uppercase mb-4">
+                {persona.nombre.slice(0, 2)}
+              </div>
+              <span class="inline-block bg-black text-white text-[11px] font-bold uppercase px-2 py-0.5 mb-2">
+                {persona.rol}
+              </span>
+              <h3 class="text-2xl font-black uppercase">{persona.nombre}</h3>
+              <p class="text-xs font-bold text-stone-600 mt-1 mb-3">{persona.especialidad}</p>
+              <p class="text-sm text-stone-800 leading-relaxed">{persona.bio}</p>
+            </div>
 
-			{persona.enlace && (
-			<div class="mt-5 pt-3 border-t-2 border-stone-200">
-				<a
-				href={persona.enlace}
-				target="_blank"
-				rel="noopener noreferrer"
-				class="text-xs font-black uppercase underline hover:bg-lime-300 px-1"
-				>
-				Portafolio / Perfil →
-				</a>
-			</div>
-			)}
-		</article>
-		))}
-	</div>
-	</section>
+            {persona.enlace && (
+              <div class="mt-5 pt-3 border-t-2 border-stone-200">
+                <a
+                  href={persona.enlace}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-black uppercase underline hover:bg-lime-300 px-1"
+                >
+                  Portafolio / Perfil →
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
 
     <!-- Ejes de Trabajo 2026 -->
     <section id="ejes" class="max-w-6xl mx-auto px-6 py-20 border-b-4 border-black">
@@ -197,12 +206,31 @@ import VisorMapa from "../components/VisorMapa.jsx";
           </p>
         </div>
         <div class="bg-stone-900 border-2 border-stone-700 p-6 space-y-3 text-sm">
-          <p><strong class="text-lime-300">Colectivo:</strong> Contingente – Geografía Crítica (Perú)</p>
-          <p><strong class="text-lime-300">Correo:</strong> contacto@contingente.pe <span class="text-stone-400">(actualizar con correo oficial)</span></p>
-          <p><strong class="text-lime-300">Infraestructura:</strong> Código abierto en GitHub Pages · Datos en WGS84 (EPSG:4326)</p>
+          <p>
+            <strong class="text-lime-300">Colectivo:</strong> Colectivo de Geografía Crítica Contingente Perú
+          </p>
+          <p>
+            <strong class="text-lime-300">Correo:</strong>{" "}
+            <a href="mailto:contingenteperu@gmail.com" class="hover:underline">
+              contingenteperu@gmail.com
+            </a>
+          </p>
+          <p>
+            <strong class="text-lime-300">WhatsApp:</strong>{" "}
+            <a
+              href="https://wa.me/51924832349"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:underline"
+            >
+              +51 924 832 349
+            </a>
+          </p>
+          <p>
+            <strong class="text-lime-300">Infraestructura:</strong> Código abierto en GitHub Pages · Datos en WGS84 (EPSG:4326)
+          </p>
         </div>
       </div>
     </footer>
   </body>
 </html>
-
